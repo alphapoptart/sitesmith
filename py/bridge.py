@@ -63,7 +63,7 @@ def preview(brief_json, layout, theme_key):
         b = dict(b, photo_hrefs=[p["uri"] for p in b["photos"]])
     t = design.theme(theme_key)
     html = layouts.render("index.html", b, t, layout)
-    sheet = css_for(layout, t)
+    sheet = css_for(layout, t, b["hero_3d"])
     html = html.replace('<link rel="stylesheet" href="assets/site.css">',
                         f"<style>{sheet}</style>")
     html = html.replace('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', "")
@@ -72,9 +72,9 @@ def preview(brief_json, layout, theme_key):
     return html
 
 
-def css_for(layout, t):
+def css_for(layout, t, hero_3d=False):
     import css as css_mod
-    return css_mod.base_css(t) + "\n" + css_mod.layout_css(layout, t)
+    return css_mod.base_css(t) + "\n" + css_mod.layout_css(layout, t, hero_3d)
 
 
 def _site_js():

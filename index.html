@@ -34,16 +34,26 @@
 
 <header class="topbar" hidden id="topbar">
   <button class="icon-btn" id="back-btn" hidden aria-label="Back">&larr;</button>
+  <span class="studio-wordmark">SiteSmith<span aria-hidden="true">.</span></span>
   <strong id="topbar-title">Your business</strong>
   <button class="icon-btn" id="menu-btn" aria-label="Menu">&#9776;</button>
 </header>
 
 <main id="app" hidden>
+  <ol class="studio-steps" id="studio-steps" aria-label="Site builder progress" hidden>
+    <li data-stage="step-brief"><span aria-hidden="true">01</span> Details</li>
+    <li data-stage="step-gallery"><span aria-hidden="true">02</span> Design</li>
+    <li data-stage="step-build"><span aria-hidden="true">03</span> Export</li>
+  </ol>
 
   <!-- ---------- 0. library ---------- -->
   <section class="step" id="step-sites" hidden>
-    <h2>Your sites</h2>
-    <p class="lede" id="sites-sub">Everything you have built, kept on this phone.</p>
+    <div class="studio-intro">
+      <p class="kicker">SiteSmith Studio</p>
+      <h2>Your sites</h2>
+      <p class="lede" id="sites-sub">Start with an idea. Leave with a website and print-ready cards.</p>
+      <span class="studio-note">Drafts stay in this browser</span>
+    </div>
 
     <div class="actions">
       <button class="btn btn--lg" id="new-site">New site</button>
@@ -56,10 +66,11 @@
 
   <!-- ---------- 1. brief ---------- -->
   <section class="step" id="step-brief">
-    <p class="kicker">Step 1 of 3</p>
-    <h2>Tell me about the business</h2>
-    <p class="lede">Only the name is required. Everything else can wait — you can come back and change any of it.</p>
-
+    <div class="builder-heading">
+      <div><p class="kicker">Your starting point</p><h2>Build a site around your business.</h2>
+      <p class="lede">Start with the name. Add details when you have them and see how they look in a real template.</p></div>
+      <div class="builder-summary"><b>What you’re making</b><span>Website + business cards</span><small>Draft stays in this browser.</small></div>
+    </div>
     <form id="brief-form" autocomplete="on">
       <label class="field"><span>Business name</span>
         <input name="name" required autocapitalize="words" enterkeyhint="next" placeholder="Riverside Plumbing &amp; Heating"></label>
@@ -69,6 +80,12 @@
 
       <label class="field"><span>Line of work</span>
         <select name="preset" id="preset-select"></select></label>
+
+      <fieldset class="group builder-3d"><legend>Optional visual</legend>
+        <label class="builder-3d__toggle"><input type="checkbox" id="hero-3d" aria-describedby="hero-3d-help">
+          <span><strong>Interactive 3D hero</strong><small id="hero-3d-help">Choose the Landing layout to add a brand object visitors can turn. Runs offline; no WebGL needed.</small></span>
+        </label>
+      </fieldset>
 
       <label class="field"><span>Town / city / area</span>
         <input name="city" autocapitalize="words" placeholder="Shrewsbury"></label>
@@ -183,8 +200,9 @@
   <!-- ---------- 2. gallery ---------- -->
   <section class="step" id="step-gallery" hidden>
     <p class="kicker">Step 2 of 3</p>
-    <h2>Pick a design</h2>
-    <p class="lede" id="gallery-count">160 combinations, every one built with your own words.</p>
+    <div class="builder-heading"><div><h2>Find the right look.</h2>
+    <p class="lede" id="gallery-count">160 combinations, every one built with your own words.</p></div>
+    <div class="builder-summary"><b>Preview, don’t guess</b><span>Every design uses your real copy.</span></div></div>
 
     <div class="filters">
       <div class="chips" id="layout-chips" data-group="layout"></div>

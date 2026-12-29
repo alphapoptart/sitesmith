@@ -223,7 +223,7 @@ def write_site(out_dir, b, t, layout, pages=None, preview=False):
             fh.write(layouts.render(page, b, t, layout))
 
     with open(os.path.join(assets, "site.css"), "w", encoding="utf-8") as fh:
-        fh.write(css.base_css(t) + "\n" + css.layout_css(layout, t))
+        fh.write(css.base_css(t) + "\n" + css.layout_css(layout, t, b.get("hero_3d", False)))
     with open(os.path.join(assets, "site.js"), "w", encoding="utf-8") as fh:
         fh.write(css.site_js())
     if b.get("logo") and not preview:

@@ -21,8 +21,8 @@ CONDENSED = ("'Avenir Next Condensed', 'HelveticaNeue-CondensedBold', "
 
 THEMES = {
     "slate": dict(
-        label="Slate", blurb="Confident corporate blue on cool grey. The safe, sharp default.",
-        bg="#ffffff", surface="#f5f7fa", surface2="#eaeef4", text="#111827",
+        label="Slate", blurb="Ink navy and electric blue on a cool, clean canvas.",
+        bg="#f7f9fe", surface="#ffffff", surface2="#eaf0fc", text="#111827",
         muted="#5b6676", line="#dde3ec", accent="#1d4ed8", accent2="#3b82f6",
         on_accent="#ffffff", hero_bg="#0f172a", hero_ink="#ffffff",
         font_display=SANS, font_body=SANS, display_weight="750",

@@ -405,6 +405,7 @@
       var el = form.elements[k];
       out[k] = el ? el.value.trim() : "";
     });
+    out.hero_3d = $("hero-3d").checked;
     out.currency_after = $("currency-after").value === "1";
     if (!$("show-prices").checked) { out.currency = ""; }
 
@@ -440,6 +441,7 @@
     }
     if (b.currency) $("currency").value = b.currency;
     $("currency-after").value = b.currency_after ? "1" : "0";
+    $("hero-3d").checked = b.hero_3d === true;
     $("logo-has-name").checked = !!b.logo_has_name;
     $("logo-needs-light").checked = b.logo_needs_light !== false;
     setLogo(b.logo || "", true);
@@ -641,6 +643,12 @@
     $("back-btn").hidden = id === "step-sites";
     $("topbar-title").textContent =
       id === "step-sites" ? "sitesmith" : (brief.name || "Your business");
+    var progress = $("studio-steps");
+    progress.hidden = id === "step-sites";
+    progress.querySelectorAll("[data-stage]").forEach(function (step) {
+      if (step.dataset.stage === id) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
+    });
     window.scrollTo(0, 0);
   }
 
@@ -705,11 +713,12 @@
 
   function renderGallery() {
     var host = $("tiles");
-    if (host.dataset.forName === (brief.name || "") + "|" + JSON.stringify(brief.services || [])) {
+    var key = JSON.stringify([brief.name || "", brief.services || [], brief.hero_3d === true]);
+    if (host.dataset.forName === key) {
       applyFilter();
       return;
     }
-    host.dataset.forName = (brief.name || "") + "|" + JSON.stringify(brief.services || []);
+    host.dataset.forName = key;
     host.innerHTML = "";
     CAT.layouts.forEach(function (l) {
       CAT.themes.forEach(function (t) {

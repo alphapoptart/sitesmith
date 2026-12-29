@@ -405,7 +405,7 @@ DEFAULT_BRIEF = {
     "name": "", "tagline": "", "preset": "general", "city": "",
     "currency": "", "currency_after": False,
     "logo": "", "logo_has_name": False, "logo_needs_light": True,
-    "photos": [],
+    "photos": [], "hero_3d": False,
     "phone": "", "email": "", "address": "", "hours": "Mon–Fri, 8am – 6pm",
     "services": [], "owner": "", "owner_title": "", "domain": "",
     "cta": "", "years": "", "about": "", "layout": "classic", "theme": "slate",
@@ -423,6 +423,7 @@ def load(path):
 def normalise(brief):
     b = dict(DEFAULT_BRIEF)
     b.update(brief)
+    b["hero_3d"] = b["hero_3d"] is True
     if b["preset"] not in PRESETS:
         b["preset"] = "general"
     preset = PRESETS[b["preset"]]

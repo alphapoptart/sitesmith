@@ -409,37 +409,72 @@ def hero_buttons(b, t, on_hero=False):
     return f'<div class="btn-row">{"".join(out)}</div>'
 
 
+def landing_brand_object(b, t):
+    # A CSS-only scene; the still is the default and remains available with
+    # reduced motion or when 3D transforms are unsupported.
+    mark = design.logo_mark(b["name"], t, size=55, ink=t["hero_bg"], plate=t["hero_ink"])
+    still = f"""<svg viewBox="0 0 280 144" aria-hidden="true" focusable="false">
+ <ellipse cx="142" cy="126" rx="65" ry="8" fill="currentColor" opacity=".23"/>
+ <path d="M140 15 204 48 140 80 76 48Z" fill="var(--accent)"/>
+ <path d="M76 48 140 80 140 128 76 96Z" fill="var(--surface-2)"/>
+ <path d="M140 80 204 48 204 96 140 128Z" fill="var(--accent-2)"/>
+ <svg x="108" y="55" width="45" height="45" viewBox="0 0 55 55">{mark}</svg>
+</svg>"""
+    face = "".join(f'<span class="brand3d__face brand3d__{side}">{mark if side in ("front", "back") else ""}</span>'
+                   for side in ("front", "back", "right", "left", "top", "bottom"))
+    return f"""<fieldset class="brand3d">
+  <legend>Explore the brand object</legend>
+  <input type="radio" name="ss-object-view" id="ss-view-angle" checked><label for="ss-view-angle">Angle</label>
+  <input type="radio" name="ss-object-view" id="ss-view-front"><label for="ss-view-front">Front</label>
+  <input type="radio" name="ss-object-view" id="ss-view-side"><label for="ss-view-side">Side</label>
+  <input type="radio" name="ss-object-view" id="ss-view-still"><label for="ss-view-still">Still</label>
+  <div class="brand3d__stage" aria-hidden="true">
+    <div class="brand3d__still">{still}</div>
+    <div class="brand3d__scene"><div class="brand3d__cube">{face}</div></div>
+  </div>
+</fieldset>"""
+
+
 def home(b, t, layout):
     eyebrow = e(b["city"] or b["tagline"][:34])
 
     if layout == "classic":
-        badges = "".join(f'<span class="badge">{e(p)}</span>' for p in b["points"])
-        return f"""<section class="hero"><div class="wrap"><div class="hero__grid">
-  <div><p class="eyebrow">{eyebrow}</p>
+        names = [item["title"] for item in b["services"][:3]]
+        index_items = "".join(f'<li><span aria-hidden="true">{i:02}</span>{e(name)}</li>'
+                              for i, name in enumerate(names, 1))
+        facts = (["Phone inquiries"] if b["phone"] else []) + (["Email inquiries"] if b["email"] else [])
+        points = "".join(f'<li>{e(point)}</li>' for point in facts)
+        artwork = (f'<div class="editorial-photo">{design.picture(b, t, 0, 760, 570, alt=b["name"] + " project photo")}</div>'
+                   if b.get("photos") or b.get("photo_hrefs") else
+                   f'<div class="editorial-mark" aria-hidden="true">{_mark(b, t, 142)}</div>')
+        return f"""<section class="hero editorial-hero"><div class="wrap"><div class="hero__grid">
+  <div class="editorial-copy"><p class="eyebrow">{eyebrow}</p>
     <h1>{e(b['headline'])}</h1>
     <p class="lede">{e(b['hero_lede'])}</p>
     {hero_buttons(b, t)}
-    <div class="hero__badges">{badges}</div></div>
-  <div class="hero-art">{design.picture(b, t, 0, 760, 570, alt=b['tagline'])}</div>
+    {f'<ul class="editorial-points" aria-label="What to expect">{points}</ul>' if points else ""}</div>
+  <aside class="editorial-index" aria-label="At a glance">
+    <div class="editorial-cover">{artwork}</div>
+    <div class="editorial-index__body"><p class="editorial-label">At a glance</p>
+      <p class="editorial-business">{e(b['name'])}</p>
+      {f'<ol class="editorial-list">{index_items}</ol>' if index_items else ""}
+      <a href="services.html">Explore services <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
 </div></div></section>
-{points_band(b, t)}
-<section class="section"><div class="wrap">
-  <p class="eyebrow">What we do</p><h2>Services</h2>
-  <p class="lede" style="margin-bottom:2.5rem">Everything below is priced up front.
-     If you need something that isn't listed, ask — the answer is usually yes.</p>
+<section class="section editorial-services"><div class="wrap">
+  <div class="editorial-section-header"><div><p class="eyebrow">What we do</p><h2>Services</h2></div>
+    <a href="services.html">View all services <span aria-hidden="true">→</span></a></div>
   {services_cards(b, t)}
 </div></section>
 <section class="section section--tint"><div class="wrap">
-  <div class="grid grid--2" style="align-items:center;gap:clamp(2rem,5vw,4rem)">
-    <div class="reveal"><p class="eyebrow">About</p><h2>Who you're dealing with</h2>
-      {about_body(b, t)}</div>
-    <div class="hero-art reveal" style="aspect-ratio:1">{design.picture(b, t, 1, 620, 620)}</div>
+  <div class="grid grid--2" style="align-items:start;gap:clamp(2rem,5vw,4rem)">
+    <div><p class="eyebrow">About</p><h2>Meet {e(b['name'])}</h2>{about_body(b, t)}</div>
+    <div><p class="eyebrow">Getting started</p><h2>Tell us what you need</h2>
+      <p class="lede">Have a question about a service or a project in mind? Use the contact page to get in touch.</p>
+      <a class="btn btn--ghost" href="contact.html">{e(b['cta'])}</a></div>
   </div></div></section>
-<section class="section"><div class="wrap">
-  <p class="eyebrow">How it works</p><h2>Three steps, no surprises</h2>
-  <div style="margin-top:2.5rem">{steps_block(b, t)}</div>
-  <div style="margin-top:clamp(3rem,6vw,4.5rem);max-width:44rem">{quote_block(b, t)}</div>
-</div></section>
+{photo_strip(b, t)}
 {cta_band(b, t)}"""
 
     if layout == "bold":
@@ -491,60 +526,61 @@ def home(b, t, layout):
 {cta_band(b, t)}"""
 
     if layout == "minimal":
-        return f"""<section class="hero"><div class="wrap">
-  <p class="eyebrow" style="justify-content:center">{eyebrow}</p>
+        about = (about_body(b, t) if content.PLACEHOLDER not in b["about"] and
+                 not any(content.PLACEHOLDER in point for point in b["points"])
+                 else '<p class="lede">Have a question about our work? We’re happy to hear from you.</p>')
+        return f"""<section class="hero minimal-intro"><div class="wrap">
+  <div class="minimal-identity">{_mark(b, t, 35)}<span>{e(b['name'])}</span></div>
+  <p class="eyebrow">{eyebrow}</p>
   <h1>{e(b['headline'])}</h1>
-  <p class="lede">{e(b['hero_lede'])}</p>
+  <p class="lede">{e(b['hero_lede'] if content.PLACEHOLDER not in b['hero_lede'] else 'Explore our services or get in touch to tell us what you need.')}</p>
   {hero_buttons(b, t)}
+  <a class="minimal-anchor" href="#offering">See our services <span aria-hidden="true">↓</span></a>
 </div></section>
-<section class="section"><div class="wrap">
-  <span class="label">Services</span>{services_list(b, t)}
+<section id="offering" class="section"><div class="wrap minimal-split">
+  <div><p class="eyebrow">What we do</p><h2>Services</h2>
+  <a class="minimal-anchor" href="services.html">Service details</a></div>
+  <div>{services_list(b, t)}</div>
 </div></section>
-<section class="section"><div class="wrap">
-  <span class="label">About</span>{about_body(b, t)}
-</div></section>
-<section class="section"><div class="wrap">
-  <span class="label">How it works</span>{steps_block(b, t)}
+<section class="section"><div class="wrap minimal-split">
+  <div><p class="eyebrow">Our story</p><h2>About us</h2></div>
+  <div>{about}<a class="minimal-anchor" href="about.html">Read more about us</a></div>
 </div></section>
 {photo_strip(b, t)}
-<section class="section"><div class="wrap">{quote_block(b, t)}</div></section>
 {cta_band(b, t)}"""
 
     if layout == "landing":
-        trust = "".join(f'<span>{icon_svg("check", 16)}{e(p)}</span>' for p in b["points"])
-        packages = _packages(b, t)
-        return f"""<section class="hero"><div class="wrap"><div class="hero__grid">
-  <div><p class="eyebrow">{eyebrow}</p>
+        quick = "".join(f'<li>{e(item["title"])}</li>' for item in b["services"][:3])
+        media = (f'<div class="landing-cover">{design.picture(b, t, 0, 700, 390, alt=b["name"] + " project photo")}</div>'
+                 if b.get("photos") or b.get("photo_hrefs") else "")
+        if b["hero_3d"]:
+            media = landing_brand_object(b, t)
+        return f"""<section class="hero landing-hero"><div class="wrap"><div class="hero__grid">
+  <div class="landing-copy"><p class="eyebrow">{eyebrow}</p>
     <h1>{e(b['headline'])}</h1>
-    <p class="lede">{e(b['hero_lede'])}</p>
-    {hero_buttons(b, t)}
-    <div class="trust-row">{trust}</div></div>
-  <div class="hero-art">{design.picture(b, t, 0, 700, 560, alt=b['tagline'])}</div>
+    <p class="lede">{e(b['hero_lede'] if content.PLACEHOLDER not in b['hero_lede'] else 'Explore our services or get in touch to tell us what you need.')}</p>
+    {hero_buttons(b, t)}</div>
+  <aside class="landing-action" aria-label="Start your inquiry">
+    {media}
+    <div class="landing-action__body">
+      <p class="landing-action__eyebrow">How can we help?</p>
+      <p class="landing-action__title">Tell us what you need.</p>
+      {f'<ul>{quick}</ul>' if quick else ""}
+      <a class="btn btn--lg" href="contact.html">{e(b['cta'])}</a>
+      <a class="landing-action__link" href="services.html">See all services</a>
+    </div>
+  </aside>
 </div></div></section>
-<section class="section"><div class="wrap">
-  <p class="eyebrow">Why us</p><h2>What you get</h2>
-  <div style="margin-top:2.5rem">{services_cards(b, t, 3)}</div>
+<section class="section landing-services"><div class="wrap">
+  <p class="eyebrow">What we do</p><h2>How we can help</h2>
+  <div class="landing-services__grid">{services_cards(b, t, 6)}</div>
 </div></section>
+{photo_strip(b, t)}
 <section class="section section--tint"><div class="wrap">
-  <p class="eyebrow">How it works</p><h2>Three steps</h2>
-  <div style="margin-top:2.5rem">{steps_block(b, t)}</div>
+  <p class="eyebrow">Next steps</p><h2>Have a project in mind?</h2>
+  <p class="lede">Tell us what you’re looking for and where the work is needed. Use the contact page to see your options.</p>
+  <a class="btn btn--lg" href="contact.html">{e(b['cta'])}</a>
 </div></section>
-<section class="section"><div class="wrap">
-  <p class="eyebrow">Packages</p><h2>Straightforward pricing</h2>
-  <p class="lede" style="margin-bottom:2.5rem">{
-    "No hidden extras. What you see is what you pay."
-    if b["has_prices"] else
-    "REPLACE — set your prices and what each one includes. Three options works better than one."
-  }</p>
-  {packages}
-</div></section>
-<section class="section section--tint"><div class="wrap" style="max-width:48rem">
-  {quote_block(b, t)}</div></section>
-<section class="section"><div class="wrap">
-  <p class="eyebrow">Questions</p><h2>Before you call</h2>
-  <div style="margin-top:2rem">{faq_block(b, t)}</div>
-</div></section>
-{cta_band(b, t)}
 {_callbar(b, t)}"""
 
     if layout == "magazine":
