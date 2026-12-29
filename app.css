@@ -254,3 +254,84 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .photo-del { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px;
              border-radius: 50%; border: 0; background: rgba(0,0,0,.62); color: #fff;
              font-size: 17px; line-height: 1; cursor: pointer; }
+
+/* ---------- studio onboarding ---------- */
+.studio-intro {
+  padding: clamp(1.2rem, 5vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 64%), var(--surface);
+}
+.studio-intro h2 { font-size: clamp(2rem, 7vw, 3.4rem); }
+.studio-note {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: .25rem .65rem;
+  font-size: .82rem;
+}
+.studio-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+  margin: 0 0 1.3rem;
+  padding: 0;
+}
+.studio-steps li {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: .48rem .36rem;
+  font-size: clamp(.75rem, 2.8vw, .94rem);
+  background: var(--surface);
+  color: var(--muted);
+}
+.studio-steps li span { font-variant-numeric: tabular-nums; }
+.studio-steps li[aria-current="step"] {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  font-weight: 700;
+}
+:where(button, a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Redesigned builder surfaces, distinct from exported customer sites. */
+.studio-wordmark { font-weight: 830; font-size: 1.16rem; letter-spacing: -.055em; }
+.studio-wordmark > span { color: var(--accent); }
+.topbar #topbar-title { text-align:right; margin-inline:auto .6rem; color:var(--muted); font-size:.83rem; }
+.builder-heading {
+ display:grid; gap:1rem; margin-bottom:1.3rem; padding:clamp(1.05rem,4vw,2rem);
+ border:1px solid var(--line); border-radius:22px;
+ background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 64%),var(--surface);
+}
+.builder-heading h2 { max-width:18ch; font-size:clamp(2rem,3vw + .9rem,3.75rem); line-height:1; letter-spacing:-.059em; text-wrap:balance; }
+.builder-heading .lede { margin-bottom:0; max-width:49ch; }
+.builder-summary { display:grid; gap:.18rem; padding:.85rem; align-self:end;
+ color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+.builder-summary b { font-size:.68rem; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
+.builder-summary small { color:var(--muted); }
+#brief-form { border:1px solid var(--line); border-radius:20px; padding:clamp(1rem,3vw,1.8rem); background:var(--surface); }
+#brief-form > .field:nth-child(-n+4) input,
+#brief-form > .field:nth-child(-n+4) select { background:var(--bg); border-color:var(--line); }
+.tile { border-radius:18px; }
+.tile__body { padding:1rem; }
+@media(min-width:720px) {
+ .builder-heading { grid-template-columns:minmax(0,1fr) minmax(0,12rem); align-items:end; }
+ .studio-steps { gap:.55rem; }
+ .studio-steps li { padding:.55rem .7rem; gap:.55rem; }
+}
+@media(max-width:500px) { .builder-summary { display:none; } }
+
+.builder-3d { border-color:color-mix(in srgb,var(--accent) 48%,var(--line)); background:color-mix(in srgb,var(--accent) 6%,var(--surface)); }
+.builder-3d__toggle { display:flex; align-items:flex-start; gap:.7rem; min-height:44px; }
+.builder-3d__toggle input { flex:none; inline-size:19px; block-size:19px; margin:.16rem 0 0; accent-color:var(--accent); }
+.builder-3d__toggle small { display:block; color:var(--muted); margin-top:.18rem; }
